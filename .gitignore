@@ -1,0 +1,14 @@
+﻿Old/
+*.pdf
+*.sqlite3
+*.sqlite3-*
+__pycache__/
+*.pyc
+.env
+.env.*
+.cache/
+qa/
+docs/qa/
+docs/proposal-extracted.txt
+tests/refine*.py
+tests/add_evidence.py
