@@ -11,6 +11,17 @@ h1:focus{outline:none}main:focus{outline:none}
 .nav-icon{width:20px;height:20px;flex-shrink:0}nav a{display:flex;align-items:center;gap:12px}footer>div{display:flex;flex-wrap:wrap;gap:8px 20px}footer a{margin:0;min-height:32px;display:inline-flex;align-items:center}@media(max-width:620px){.nav-icon{width:16px;height:16px}nav a{gap:6px}}
 
 /* A quiet consultation desk with clear, comfortable controls. */
+.signed-out aside,.signed-out header,.signed-out footer{display:none}
+.signed-out .shell{margin-left:0}
+.signed-out main{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(100%,400px);padding:36px;background:white;border:1px solid var(--border);border-radius:18px}
+.login-card .brand{color:var(--plum);font-size:26px}.login-card h1{font-size:26px;margin-top:28px}
+.login-card button{width:100%;margin-bottom:20px}#login-error{color:#922d43}
+.voice-actions{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:13px}
+.voice-dialog{width:min(94vw,560px);border:1px solid var(--border);border-radius:16px;padding:30px;color:var(--ink)}
+.voice-dialog::backdrop{background:#21142a88}.close-dialog{float:right;margin-bottom:18px}.voice-dialog h2{clear:both}
+#voice-question{font-size:20px;font-weight:600;margin:28px 0}#transcript{max-height:220px;overflow:auto}
+.chart{width:100%;max-height:260px;display:block}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--border)}
 :root{--paper:#f8f8f7;--border:#e8e5e9;--muted:#6e6673}
 body{font-size:16px;line-height:1.55}
 aside{width:224px;padding:32px 24px;background:#302139}

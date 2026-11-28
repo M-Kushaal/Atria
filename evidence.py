@@ -1,6 +1,7 @@
 ﻿"""Source inspection search. Draft passages cannot support clinical candidates."""
 from pathlib import Path
 import json, unicodedata, re, math
+from collections import Counter
 ROOT=Path(__file__).parent
 SOURCE=ROOT/'Old/corpus/staging/sarit-panchakarma-2026-11-14/draft-bundle.json'
 def records():
@@ -13,9 +14,13 @@ def search(query='',work=''):
     rows=[p for p in records() if not work or p['work']==work]
     q=tokens(query)
     ranked=[]
+    frequencies=Counter()
+    if q:
+        for p in rows:
+            frequencies.update(set(tokens(p.get('sanskrit',''))).intersection(q))
     for p in rows:
-        words=tokens(' '.join(str(p.get(k,'')) for k in ['work','locator','sanskrit','adhyaya','sthana']))
-        score=sum((words.count(t)/(words.count(t)+1.2))*math.log(1+len(rows)/(1+sum(t in tokens(x.get('sanskrit','')) for x in rows))) for t in q) if q else 0
+        words=Counter(tokens(' '.join(str(p.get(k,'')) for k in ['work','locator','sanskrit','adhyaya','sthana']))) if q else {}
+        score=sum((words.get(t,0)/(words.get(t,0)+1.2))*math.log(1+len(rows)/(1+frequencies[t])) for t in q) if q else 0
         if not q or score>0: ranked.append((score,p))
     ranked.sort(key=lambda x:-x[0])
     return {'total':len(ranked),'indexed':len(records()),'method':'Normalized lexical ranking; semantic retrieval not connected','results':[p for _,p in ranked[:30]],'clinical_eligible':0}
