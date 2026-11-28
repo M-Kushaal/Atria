@@ -9,3 +9,36 @@ h1:focus{outline:none}main:focus{outline:none}
 .panel .warning{padding:12px 16px;margin:12px 0}#review-heading{scroll-margin-top:24px}
 
 .nav-icon{width:20px;height:20px;flex-shrink:0}nav a{display:flex;align-items:center;gap:12px}footer>div{display:flex;flex-wrap:wrap;gap:8px 20px}footer a{margin:0;min-height:32px;display:inline-flex;align-items:center}@media(max-width:620px){.nav-icon{width:16px;height:16px}nav a{gap:6px}}
+
+/* A quiet consultation desk with clear, comfortable controls. */
+:root{--paper:#f8f8f7;--border:#e8e5e9;--muted:#6e6673}
+body{font-size:16px;line-height:1.55}
+aside{width:224px;padding:32px 24px;background:#302139}
+.shell{margin-left:224px}
+header{height:68px;padding:0 40px}
+main{max-width:1080px;padding:40px;min-height:calc(100vh - 143px)}
+h1{font-family:'Segoe UI',Arial,sans-serif;font-size:32px;font-weight:600;letter-spacing:-.8px;margin:8px 0 24px}
+h2{font-size:19px;font-weight:600}
+.panel{border-radius:14px;padding:28px;margin-bottom:20px}
+.field{margin-bottom:22px}.field label{font-size:14px}
+input,select,textarea{min-height:48px;border-color:#cfc6d3;border-radius:9px}
+textarea{min-height:160px}
+button,.button{border-radius:9px;min-height:48px}
+.text-button{border:0;background:transparent;padding:8px;color:var(--plum)}
+.list-heading{margin:26px 0 18px;color:var(--muted);font-size:14px}
+.case{padding:22px 0}.case b{font-size:17px;font-weight:600}.case small{margin-top:5px}
+.case .button{border:0;background:var(--lavender)}
+.steps{margin:12px 0 28px;gap:18px}.steps span{color:var(--muted);padding:12px 0}.steps .current{color:var(--plum)}
+.draftbar{background:transparent;border:1px solid var(--border);padding:10px 16px}
+.draftbar button{border:0;background:transparent}
+.warning{background:#fcf6e9;border-color:#eee1c2;font-size:14px}
+.danger{background:#fbe8eb;border-color:#efcad2}
+details.panel>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:15px}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary::after{content:'+';font-size:22px;font-weight:400;color:var(--muted)}
+details.panel[open]>summary{margin-bottom:20px}
+details.panel[open]>summary::after{content:'−'}
+.empty{padding:50px 20px}.sidebottom{border:0}.sidebottom small{font-size:12px}
+footer{padding:18px 40px}
+@media(max-width:900px){aside{width:195px}.shell{margin-left:195px}main{padding:28px}header{padding:0 28px}}
+@media(max-width:620px){aside{width:auto;padding:18px 20px}.shell{margin-left:0}header{padding:12px 20px;min-height:54px}main{padding:24px 18px}h1{font-size:28px}.panel{padding:22px}.steps{gap:8px;font-size:11px}.actions>button.primary{width:100%}footer{padding:18px}.case .button{min-height:44px}}
