@@ -64,3 +64,8 @@ footer{padding:18px 40px}
   nav {gap:0 8px;margin-top:4px}
   nav a {margin:0;padding:5px 6px;min-height:36px}
 }
+
+main, .account, .case > *, .row > *, .grid > *, .facts > * {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
