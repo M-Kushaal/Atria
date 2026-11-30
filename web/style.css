@@ -53,3 +53,14 @@ details.panel[open]>summary::after{content:'−'}
 footer{padding:18px 40px}
 @media(max-width:900px){aside{width:195px}.shell{margin-left:195px}main{padding:28px}header{padding:0 28px}}
 @media(max-width:620px){aside{width:auto;padding:18px 20px}.shell{margin-left:0}header{padding:12px 20px;min-height:54px}main{padding:24px 18px}h1{font-size:28px}.panel{padding:22px}.steps{gap:8px;font-size:11px}.actions>button.primary{width:100%}footer{padding:18px}.case .button{min-height:44px}}
+
+.account {display:flex; align-items:center; gap:14px; min-width:0}
+#doctor-name {overflow-wrap:anywhere}
+.row + .panel {margin-top:20px}
+.empty h3 {color:var(--ink);font-size:20px;margin-bottom:16px}
+.sample-button {background:var(--lavender);border-color:transparent}
+@media(max-width:620px){
+  aside {padding:12px 18px}
+  nav {gap:0 8px;margin-top:4px}
+  nav a {margin:0;padding:5px 6px;min-height:36px}
+}

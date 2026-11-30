@@ -8,15 +8,17 @@ async function route(){
         document.body.classList.toggle('signed-out',!signedInDoctor);
         if(!signedInDoctor){showLogin(state.configured);return}
         document.querySelector('#doctor-name').textContent=signedInDoctor;
+        const path=location.hash.slice(2);
+        document.querySelectorAll('nav a').forEach(a=>{const active=a.hash===location.hash||(a.hash==='#/'&&(!path||path==='new'||path.startsWith('case/')||path.startsWith('edit/')));a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+        document.querySelector('#connection').textContent='Synthetic records only';
         if(location.hash==='#/activity'){await showActivity();return}
         if(location.hash==='#/connections'){showConnections();return}
         await renderRoute();
         enhanceScreen();
-        document.querySelector('#connection').textContent='Synthetic records only';
     } catch(error){notify(error.message)}
 }
 function showLogin(configured){
-    main.innerHTML=`<section class="login-card"><a class="brand" href="#/">ATRIA</a><h1>${configured?'Welcome back':'Set up your workspace'}</h1><form id="login"><div class="field"><label for="doctor-id">Doctor ID</label><input id="doctor-id" name="doctor_id" autocomplete="username" pattern="[A-Za-z0-9_.-]+" minlength="2" maxlength="80" required></div><div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="${configured?'current-password':'new-password'}" minlength="8" maxlength="128" required></div><p id="login-error" role="alert"></p><button class="primary">${configured?'Sign in':'Create doctor ID'}</button></form><small>Synthetic records only</small></section>`;
+    main.innerHTML=`<section class="login-card"><a class="brand" href="#/">ATRIA</a><h1>${configured?'Welcome back':'Set up your workspace'}</h1><form id="login"><div class="field"><label for="doctor-id">Doctor ID</label><input id="doctor-id" name="doctor_id" autocomplete="username" pattern="[A-Za-z0-9_.\\-]+" aria-describedby="id-hint" minlength="2" maxlength="80" required><small id="id-hint">Use 2 to 80 letters, numbers, periods, underscores or hyphens.</small></div><div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="${configured?'current-password':'new-password'}" minlength="8" maxlength="128" required aria-describedby="password-hint"><small id="password-hint">Use 8 to 128 characters.</small></div><p id="login-error" role="alert"></p><button class="primary">${configured?'Sign in':'Create doctor ID'}</button></form><small>Synthetic records only</small></section>`;
     document.querySelector('#login').onsubmit=async event=>{event.preventDefault();event.submitter.disabled=true;try{await api('auth/'+(configured?'login':'setup'),Object.fromEntries(new FormData(event.target)));await route()}catch(error){document.querySelector('#login-error').textContent=error.message;event.submitter.disabled=false}};
 }
 function suggestionMarkup(result){return result.available?'<p>Unverified suggestions · Practitioner review required</p>'+result.suggestions.map(x=>`<p>${esc(x.text)}</p>${x.references.map(r=>`<p>${esc(r.work)} · ${esc(r.locator)}</p>`).join('')}`).join('')+(result.suggestions.length?'':'<p>No supported suggestions.</p>'):esc(result.message)}
@@ -86,3 +88,9 @@ async function showActivity(){
 }
 function showConnections(){main.innerHTML='<h1>Connections</h1><section class="panel"><h2>Excel workbook</h2><p class="muted">Waiting for your workbook link.</p><span class="pill">Not connected</span></section><section class="panel"><h2>SMS</h2><button disabled>Coming later</button></section>'}
 document.querySelector('#signout').onclick=async()=>{try{await api('auth/logout',{});draft={};editing=null;persistDraft();window.activeCase=null;window.caseDates={};location.hash='/';await route()}catch(error){notify(error.message)}};
+
+document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    main.focus();
+    main.scrollIntoView();
+});
