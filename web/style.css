@@ -69,3 +69,9 @@ main, .account, .case > *, .row > *, .grid > *, .facts > * {
   min-width:0;
   overflow-wrap:anywhere;
 }
+
+.sources {display:flex; align-items:center; gap:10px 20px; flex-wrap:wrap; background:#f3edf6; border-radius:12px; padding:16px 20px; margin:12px 0 20px}
+.sources a {text-decoration:underline;text-underline-offset:3px}
+.assessment-panel {border-top:3px solid var(--plum)}
+.exam-switch {display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.exam-switch [aria-pressed=true] {background:var(--plum);color:white}

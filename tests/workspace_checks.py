@@ -26,7 +26,7 @@ class WorkspaceChecks(unittest.TestCase):
         self.temp.cleanup()
 
     def create(self, **changes):
-        data={'alias':'Synthetic patient','age':40,'note':'Synthetic abdominal discomfort for two days.','height_cm':170,'weight_kg':70,'blood_group':'O+','patient_id':'SYN-1',**changes}
+        data={'alias':'Synthetic patient','age':40,'note':'Synthetic abdominal discomfort for two days.','height_cm':170,'weight_kg':70,'blood_group':'O+','patient_id':'SYN-1','assessment_note':'Synthetic findings',**changes}
         r=self.client.post('/api/cases',json=data)
         self.assertEqual(r.status_code,200,r.text)
         return r.json()
