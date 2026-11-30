@@ -1,6 +1,7 @@
 let signedInDoctor=null, speechSession=null;
 const relativeDate=value=>{const day=new Date(value),today=new Date();day.setHours(0,0,0,0);today.setHours(0,0,0,0);const days=Math.round((today-day)/86400000);return days===0?'Today':days===1?'1 day ago':days>1?`${days} days ago`:day.toLocaleDateString()};
 async function route(){
+    document.querySelector('#toast').textContent='';
     speechSession?.stop();
     try {
         const state=await api('auth/status');
@@ -35,8 +36,9 @@ function enhanceScreen(){
     document.querySelectorAll('.case').forEach(async row=>{const id=row.querySelector('a').hash.split('/').pop();const date=window.caseDates?.[id];if(date)row.querySelector('small').textContent+=' · '+relativeDate(date)});
     const exportButton=document.querySelector('#export');
     if(exportButton){
-        exportButton.textContent='Document';
-        exportButton.onclick=async()=>{try{const c=await api('cases/'+location.hash.split('/').pop());downloadDocument(c)}catch(error){notify(error.message)}};
+        exportButton.textContent='Audit record (JSON)';
+        exportButton.insertAdjacentHTML('beforebegin','<button id="document-download" class="small">Document</button>');
+        document.querySelector('#document-download').onclick=async()=>{try{const c=await api('cases/'+location.hash.split('/').pop());downloadDocument(c)}catch(error){notify(error.message)}};
         exportButton.insertAdjacentHTML('afterend','<button id="followup" class="small">Follow-up</button>');
         document.querySelector('#followup').onclick=async()=>{try{const c=await api('cases/'+location.hash.split('/').pop());if(Object.keys(draft).length&&!confirm('Replace the current draft?'))return;draft={...c.intake,note:''};editing=null;persistDraft();location.hash='/new'}catch(error){notify(error.message)}};
         const references=[...document.querySelectorAll('details')].find(x=>x.querySelector('summary')?.textContent==='Classical references');

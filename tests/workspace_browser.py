@@ -1,3 +1,4 @@
+import json
 """Browser checks against a temporary database and a private test server."""
 from pathlib import Path
 import sys
@@ -52,6 +53,10 @@ with tempfile.TemporaryDirectory() as directory:
             page.get_by_role('heading',name='Synthetic voice patient').wait_for()
             page.get_by_text('Assessment & medical history',exact=True).click()
             assert 'B+' in page.locator('.fact').filter(has_text='Blood group').inner_text()
+            with page.expect_download() as audit:
+                page.get_by_role('button',name='Audit record (JSON)',exact=True).click()
+            record=json.loads(Path(audit.value.path()).read_text(encoding='utf8'))
+            assert record['events'][0]['action']=='Consultation captured'
             with page.expect_download() as info:
                 page.get_by_role('button',name='Document',exact=True).click()
             content=Path(info.value.path()).read_text(encoding='utf-8')
